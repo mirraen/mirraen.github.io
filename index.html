@@ -76,19 +76,6 @@
   .grid.three{margin-top:20px}
   .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
   .pills span{padding:7px 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:14px}
-  /* Tuto par téléphone */
-  .tuto{margin-top:28px;text-align:center}
-  .tuto > .btn{font-size:16px;padding:12px 24px;cursor:pointer;font-family:inherit}
-  .brands{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
-  .brands button{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:15px;cursor:pointer}
-  .brands button.on{border-color:var(--cyan);color:var(--cyan)}
-  .bpanel{margin-top:20px;padding:24px;border-radius:22px;background:var(--card);border:1px solid var(--line);text-align:left}
-  .bintro{margin:0 0 16px;text-align:center;color:var(--muted)}
-  .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-  .phones img{display:block;width:100%;max-width:170px;height:auto;margin:0 auto 4px;border-radius:14px;border:1px solid var(--line)}
-  .phones h3{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-size:17px}
-  .phones h3 span{flex:none;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--magenta));color:var(--bg);font-size:14px}
-  .phones p{margin:0;color:var(--muted);font-size:15px}
   /* Questions */
   .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:56px}
   .faq h2{text-align:left}
@@ -128,9 +115,7 @@
     .row .sub,ul.dots{font-size:15px}
     ul.dots li{margin-top:9px}
     section{padding-top:72px}
-    .grid,.steps,.duo,.faq,.phones{grid-template-columns:minmax(0,1fr)}
-    .phones img{max-width:150px}
-    .bpanel{padding:18px}
+    .grid,.steps,.duo,.faq{grid-template-columns:minmax(0,1fr)}
     .faq{gap:20px}
     .card,.steps li{padding:22px}
     .duo .card{padding:26px}
@@ -243,10 +228,10 @@
     <h2>Installé en quelques minutes</h2>
     <p class="intro">Mirraen n'est pas sur le Play Store : il s'installe depuis ce site.</p>
     <ol class="steps">
-      <li><b>Télécharge l'appli</b><span>Touche « Télécharger Mirraen » depuis ton téléphone, puis ouvre le fichier <i>Mirraen.apk</i>.</span></li>
+      <li><b>Télécharge l'appli</b><span>Touche « Télécharger Mirraen » depuis ton téléphone. Si le navigateur parle de fichier dangereux, touche « Télécharger quand même », puis ouvre le fichier <i>Mirraen.apk</i>.</span></li>
       <li><b>Autorise l'installation</b><span>La première fois, Android demande d'autoriser ton navigateur à installer des applis : touche « Paramètres », active l'option, puis reviens.</span></li>
       <li class="warn"><b>« Installer quand même »</b><span>Google Play Protect prévient pour les applis installées hors du Play Store et construites pour une ancienne version d'Android. C'est normal : Mirraen en a besoin pour faire tourner les clones.</span></li>
-      <li><b>Suis le guide</b><span>Un guide pas à pas s'affiche au premier lancement.</span></li>
+      <li><b>Suis le guide</b><span>Un guide pas à pas s'affiche au premier lancement. Il demande la marque de ton téléphone et s'adapte à ses réglages.</span></li>
     </ol>
     <div class="grid three">
       <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="#2EE6F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h12v10H3zM9 9h12v10H9z"/></svg>
@@ -257,27 +242,6 @@
         <h3>Ajouter tes clones</h3><p>Choisis l'appli et le nombre de clones. Ensuite : JOUER.</p></div>
     </div>
     <div class="pills"><span>Android 11 ou plus récent</span><span>Wi-Fi pour démarrer le service</span><span>Options pour les développeurs activées</span><span>Gratuit</span></div>
-    <div class="tuto" id="tuto">
-      <button type="button" class="btn line" id="tutoBtn" aria-expanded="false">📱 Tuto selon ton téléphone</button>
-      <div class="brands" id="brands" hidden>
-        <button type="button" data-b="xiaomi">Xiaomi · Redmi · POCO</button>
-        <button type="button" data-b="autre">Autre marque</button>
-      </div>
-      <div class="bpanel" data-p="xiaomi" hidden>
-        <p class="bintro">3 réglages de plus, à faire une seule fois.</p>
-        <div class="phones">
-          <div><img src="assets/xiaomi-telechargement.webp" alt="Avertissement « Fichier potentiellement dangereux » au téléchargement" width="540" height="1120" loading="lazy">
-            <h3><span>1</span>Télécharger quand même</h3><p>Le navigateur prévient pour tout fichier .apk : touche « Télécharger quand même ».</p></div>
-          <div><img src="assets/xiaomi-debogage.webp" alt="Écran « Danger » du débogage USB (paramètres de sécurité)" width="540" height="1120" loading="lazy">
-            <h3><span>2</span>Débogage USB (sécurité)</h3><p>Dans les options pour les développeurs, active aussi « Débogage USB (paramètres de sécurité) » : coche la case puis OK (carte SIM et compte Xiaomi demandés).</p></div>
-          <div><img src="assets/xiaomi-batterie.webp" alt="Économiseur de batterie de Mirraen réglé sur « Pas de restriction »" width="540" height="1120" loading="lazy">
-            <h3><span>3</span>Pas de restriction</h3><p>Réglages › Applis › Mirraen › Économiseur de batterie › « Pas de restriction ». Sinon le service ne redémarre pas tout seul.</p></div>
-        </div>
-      </div>
-      <div class="bpanel" data-p="autre" hidden>
-        <p class="bintro">Rien de plus à faire : les étapes ci-dessus et le guide de l'appli suffisent. Un souci sur ton téléphone ? <a href="#contact">Écris-nous</a>.</p>
-      </div>
-    </div>
   </section>
 
   <section id="questions" class="faq">
@@ -342,14 +306,6 @@
       document.getElementById("ver").textContent = "Version " + j.tag_name.replace(/^v/, "") + " du " + d + mo;
     })
     .catch(() => {});
-</script>
-<script>
-(function(){var btn=document.getElementById('tutoBtn'),br=document.getElementById('brands');
-btn.onclick=function(){var o=br.hidden;br.hidden=!o;btn.setAttribute('aria-expanded',o);
- if(!o){br.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});document.querySelectorAll('.bpanel').forEach(function(x){x.hidden=true})}};
-br.querySelectorAll('button').forEach(function(b){b.onclick=function(){
- br.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
- document.querySelectorAll('.bpanel').forEach(function(x){x.hidden=x.dataset.p!==b.dataset.b});}});})();
 </script>
 </body>
 </html>
