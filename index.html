@@ -8,187 +8,285 @@
 <meta property="og:title" content="Mirraen">
 <meta property="og:description" content="Jusqu'à 4 clones d'une appli, un geste pour passer de l'un à l'autre, sans pause.">
 <meta property="og:image" content="assets/logo.png">
-<meta name="theme-color" content="#0B1016">
+<meta name="theme-color" content="#05070C">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
+  /* Polices hébergées sur ce site (aucun appel à un service tiers). Licence SIL Open Font. */
+  @font-face{font-family:Inter;font-weight:400 700;font-display:swap;src:url(assets/fonts/inter.woff2) format("woff2")}
+  @font-face{font-family:"Space Grotesk";font-weight:500 700;font-display:swap;src:url(assets/fonts/space-grotesk.woff2) format("woff2")}
   :root{
-    --bg:#0B1016; --card:#141C24; --line:rgba(255,255,255,.10); --text:#fff; --muted:rgba(255,255,255,.68);
-    --dim:rgba(255,255,255,.45); --cyan:#2EE6F6; --magenta:#C44BFF; --blue:#3B82F6; --orange:#FF9800; --green:#4CAF50;
+    --bg:#05070C; --text:#F4F7FB; --muted:#B7C0CC; --soft:#DCE3EC; --dim:#8A94A3;
+    --cyan:#2EE6F6; --magenta:#C44BFF; --line:rgba(255,255,255,.09); --card:rgba(255,255,255,.04);
+    --gradbtn:linear-gradient(90deg,#22C8E0,#A23BF0); --gradline:linear-gradient(135deg,rgba(46,230,246,.55),rgba(196,75,255,.55));
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-  a{color:var(--cyan)}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  body{margin:0;color:var(--text);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;
+    background:radial-gradient(900px 520px at 50% 0%,rgba(46,230,246,.16),transparent 70%),radial-gradient(700px 500px at 85% 30%,rgba(196,75,255,.14),transparent 70%),var(--bg) no-repeat;background-color:var(--bg)}
+  a{color:var(--cyan)} a:hover{color:#8FF3FB}
+  h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+  .wrap{max-width:1248px;margin:0 auto;padding:0 32px}
+  /* Menu */
+  nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0}
+  .logo{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px}
+  .logo img{width:40px;height:40px}
+  .links{display:flex;align-items:center;gap:30px;font-size:15px}
+  .links a{color:var(--muted);text-decoration:none} .links a:hover{color:var(--text)}
+  .links .cta{padding:10px 20px;border-radius:999px;border:1px solid rgba(46,230,246,.5);color:var(--cyan);font-weight:600}
+  /* Boutons */
+  .btn{display:inline-block;padding:17px 32px;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;color:#fff;background:var(--gradbtn);box-shadow:0 0 40px rgba(46,230,246,.3)}
+  .btn:hover{color:#fff;filter:brightness(1.1)}
+  .btn.ghost{background:none;border:1px solid rgba(255,255,255,.18);box-shadow:none;font-weight:600}
+  .btn.line{background:none;border:1px solid rgba(46,230,246,.5);color:var(--cyan);box-shadow:none}
+  .btn.white{background:var(--text);color:var(--bg);box-shadow:none}
   /* En-tête */
-  .hero{position:relative;overflow:hidden;min-height:560px;display:flex;align-items:center;
-    background:linear-gradient(90deg,rgba(11,16,22,.15),rgba(11,16,22,.55) 55%,rgba(11,16,22,.92)),url(assets/bg.jpg) center/cover no-repeat}
-  .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,var(--bg))}
-  .hero .wrap{position:relative;z-index:1;width:100%;display:flex;justify-content:flex-end}
-  .pitch{max-width:470px;padding:56px 0}
-  .brand{display:flex;align-items:center;gap:14px}
-  .brand img{width:64px;height:64px}
-  .brand h1{margin:0;font-size:44px;letter-spacing:.5px;line-height:1}
-  .tag{font-size:22px;font-weight:600;margin:22px 0 10px}
-  .grad{background:linear-gradient(90deg,var(--cyan),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lead{color:var(--muted);margin:0 0 26px}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:700;font-size:17px;
-    text-decoration:none;color:#fff;background:linear-gradient(90deg,#1aa9c9,#8f3fe0);box-shadow:0 10px 30px rgba(143,63,224,.35)}
-  .btn:hover{filter:brightness(1.1)}
-  .meta{color:var(--dim);font-size:13px;margin-top:12px}
+  header{text-align:center;padding:64px 0 0}
+  .chip{display:inline-block;margin:0 0 20px;padding:6px 14px;border-radius:999px;background:rgba(46,230,246,.1);color:#8FF3FB;font-size:14px}
+  h1{margin:0 auto;max-width:980px;font-weight:700;font-size:clamp(40px,6vw,76px);line-height:1.03;letter-spacing:-1.5px}
+  .lead{margin:24px auto 0;max-width:640px;color:var(--muted);font-size:19px}
+  .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .ver{color:var(--dim);font-size:13px;margin-top:14px;min-height:20px}
+  /* Aperçu détaillé */
+  #apercu{display:flex;flex-direction:column;gap:80px;margin:88px auto 0;text-align:left;scroll-margin-top:20px}
+  .row{display:flex;align-items:center;gap:56px}
+  .row.rev{flex-direction:row-reverse}
+  .shot{flex:0 0 58%;padding:8px;border-radius:24px;background:var(--gradline);box-shadow:0 30px 90px rgba(46,230,246,.15)}
+  .shot img{display:block;width:100%;height:auto;border-radius:17px}
+  .num{font-family:"Space Grotesk",sans-serif;font-size:15px;letter-spacing:.2em;color:var(--cyan)}
+  .row h3{margin:10px 0 8px;font-size:34px;line-height:1.1}
+  .row .sub{margin:0;color:var(--muted);font-size:18px}
+  ul.dots{margin:18px 0 0;padding:0;list-style:none;color:var(--soft);font-size:17px;line-height:1.5}
+  ul.dots li{display:flex;gap:12px;margin-top:12px}
+  ul.dots li:before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--magenta));box-shadow:0 0 10px rgba(46,230,246,.6)}
   /* Sections */
-  section{padding:56px 0}
-  h2{font-size:28px;margin:0 0 8px}
-  .sub{color:var(--muted);margin:0 0 28px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
-  .card h3{margin:10px 0 6px;font-size:17px}
-  .card p{margin:0;color:var(--muted);font-size:15px}
-  .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:21px;
-    background:linear-gradient(135deg,rgba(46,230,246,.18),rgba(196,75,255,.18));border:1px solid var(--line)}
-  ol.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:14px}
-  ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px 18px 64px;position:relative}
-  ol.steps li:before{content:counter(s);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;
-    display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,var(--cyan),var(--magenta));color:#0B1016}
-  ol.steps b{display:block;margin-bottom:3px}
-  ol.steps span{color:var(--muted);font-size:15px}
-  .warn{border-color:rgba(255,152,0,.45)}
-  .warn:before{background:var(--orange)!important}
-  details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px}
-  summary{cursor:pointer;font-weight:600}
-  details p{color:var(--muted);margin:10px 0 0;font-size:15px}
-  .req{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-  .pill{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--muted)}
-  .shots{display:grid;gap:22px}
-  .shot{margin:0}
-  .shot img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.45)}
-  .shot figcaption{color:var(--muted);font-size:15px;margin-top:10px}
-  .shots .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-  @media (max-width:760px){.shots .two{grid-template-columns:1fr}}
-  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--dim);font-size:13px}
-  footer p{margin:4px 0}
-  .center{text-align:center}
-  @media (max-width:760px){
-    .hero{min-height:0;background:linear-gradient(rgba(11,16,22,.35),rgba(11,16,22,.85)),url(assets/bg.jpg) 20% center/cover no-repeat}
-    .hero .wrap{justify-content:flex-start}
-    .pitch{padding:64px 0 48px}
-    .brand h1{font-size:36px}
-    .tag{font-size:20px}
+  section{padding:120px 0 0;scroll-margin-top:20px}
+  h2{margin:0 0 12px;text-align:center;font-size:clamp(32px,4vw,48px);line-height:1.05}
+  .intro{margin:0 0 40px;text-align:center;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .card{padding:28px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+  .card svg{width:30px;height:30px}
+  .card h3{margin:16px 0 6px;font-size:20px}
+  .card p{margin:0;color:var(--muted);font-size:16px}
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none;counter-reset:s}
+  .steps li{padding:26px;border-radius:22px;border:1px solid rgba(46,230,246,.25);counter-increment:s}
+  .steps li:before{content:counter(s);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--magenta));color:var(--bg);font-weight:700}
+  .steps li.warn{border-color:rgba(255,152,0,.45);background:rgba(255,152,0,.05)}
+  .steps b{display:block;margin:16px 0 6px;font-size:18px}
+  .steps span{color:var(--muted);font-size:15px}
+  .grid.three{margin-top:20px}
+  .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+  .pills span{padding:7px 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:14px}
+  /* Questions */
+  .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:56px}
+  .faq h2{text-align:left}
+  details{margin-bottom:14px;padding:20px 26px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+  summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";color:var(--cyan);font-size:22px;line-height:1}
+  details[open] summary:after{content:"−"}
+  details p{margin:10px 0 0;color:var(--muted);font-size:16px}
+  /* Prêt ? */
+  .ready{margin-top:120px;padding:72px 32px;border-radius:32px;text-align:center;background:linear-gradient(135deg,rgba(46,230,246,.18),rgba(196,75,255,.2));border:1px solid rgba(255,255,255,.12)}
+  .ready h2{font-size:clamp(34px,4vw,52px)}
+  .ready p{margin:0 0 30px;color:#D5DBE3}
+  /* Dons et contact */
+  .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .duo .card{padding:40px;border-radius:26px;border-color:rgba(255,255,255,.1)}
+  .duo svg{width:34px;height:34px}
+  .duo h2{text-align:left;margin:14px 0 8px;font-size:36px;line-height:1.1}
+  .duo p{margin:0 0 24px;font-size:17px}
+  .duo .btn{font-size:17px;padding:14px 26px}
+  .duo > div{scroll-margin-top:20px}
+  footer{padding:56px 0 64px;color:var(--dim);font-size:14px;display:flex;justify-content:space-between;gap:40px}
+  footer p{margin:0 0 6px}
+  /* Mobile */
+  @media (max-width:900px){
+    .wrap{padding:0 20px}
+    .links a:not(.cta){display:none}
+    header{padding-top:36px}
+    .lead{font-size:17px}
+    .ctas .btn{flex:1 1 100%}
+    #apercu{gap:52px;margin-top:52px}
+    .row,.row.rev{flex-direction:column;align-items:stretch;gap:18px}
+    .shot{flex:none;padding:5px;border-radius:18px}
+    .shot img{border-radius:14px}
+    .num{font-size:13px}
+    .row h3{font-size:25px;margin-top:6px}
+    .row .sub,ul.dots{font-size:15px}
+    ul.dots li{margin-top:9px}
+    section{padding-top:72px}
+    .grid,.steps,.duo,.faq{grid-template-columns:minmax(0,1fr)}
+    .faq{gap:20px}
+    .card,.steps li{padding:22px}
+    .duo .card{padding:26px}
+    .duo h2{font-size:28px}
+    details{padding:16px 20px}
+    summary{font-size:16px}
+    .ready{margin-top:72px;padding:48px 22px}
+    footer{flex-direction:column;gap:10px;padding:40px 0 48px;font-size:13px}
   }
 </style>
 </head>
 <body>
-
-<header class="hero">
-  <div class="wrap">
-    <div class="pitch">
-      <div class="brand"><img src="assets/logo.webp" alt=""><h1>Mirraen</h1></div>
-      <p class="tag"><span class="grad">Jusqu'à 4 clones.</span> Un geste pour passer de l'un à l'autre.</p>
-      <p class="lead">Mirraen lance jusqu'à 4 copies d'une même appli Android (par exemple 4 comptes d'un jeu) et te fait passer de l'une à l'autre instantanément, sans que les autres se mettent en pause.</p>
-      <a class="btn" id="dl" href="https://github.com/mirraen/Mirraen/releases/latest/download/Mirraen.apk">⬇ Télécharger Mirraen</a>
-      <div class="meta" id="ver">Gratuit · Android 11 ou plus récent</div>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#"><img src="assets/logo.webp" alt="" width="40" height="40">Mirraen</a>
+    <div class="links">
+      <a href="#apercu">Aperçu</a>
+      <a href="#fonctions">Fonctions</a>
+      <a href="#installer">Installer</a>
+      <a href="#questions">Questions</a>
+      <a href="#contact">Contact</a>
+      <a href="#don">Faire un don</a>
+      <a class="cta" href="#dl">Télécharger</a>
     </div>
-  </div>
-</header>
+  </nav>
 
-<main>
-<section>
-  <div class="wrap">
-    <h2>Aperçu</h2>
-    <p class="sub">Captures prises sur un vrai téléphone.</p>
-    <div class="shots">
-      <figure class="shot"><img src="assets/capture-barre.webp" alt="La barre latérale de Mirraen avec 4 clones" loading="lazy" width="1600" height="724">
-        <figcaption>La barre latérale : tes clones et tes applis à droite de l'écran, un tap pour passer de l'un à l'autre.</figcaption></figure>
-      <div class="two">
-        <figure class="shot"><img src="assets/capture-launcher.webp" alt="L'écran d'accueil de Mirraen" loading="lazy" width="1600" height="724">
-          <figcaption>L'accueil : l'état de Mirraen d'un coup d'œil, le bouton Jouer et, à droite, les news de ton jeu.</figcaption></figure>
-        <figure class="shot"><img src="assets/capture-choix.webp" alt="La fenêtre Quels clones ouvrir" loading="lazy" width="1600" height="724">
-          <figcaption>Choisis les clones à ouvrir, ou ouvre-les tous d'un coup.</figcaption></figure>
+  <header>
+    <p class="chip">Gratuit · Sans publicité · Android 11 ou plus récent</p>
+    <h1>Jusqu'à 4 clones.<br>Un geste pour passer de l'un à l'autre.</h1>
+    <p class="lead">Mirraen lance jusqu'à 4 copies d'une même appli Android et te fait passer de l'une à l'autre instantanément, sans que les autres se mettent en pause.</p>
+    <div class="ctas">
+      <a id="dl" class="btn" href="https://github.com/mirraen/Mirraen/releases/latest/download/Mirraen.apk">Télécharger Mirraen</a>
+      <a class="btn ghost" href="#apercu">Voir l'appli</a>
+    </div>
+    <p class="ver" id="ver"></p>
+
+    <div id="apercu">
+      <div class="row">
+        <div class="shot"><img src="assets/capture-barre.webp" alt="La barre latérale de Mirraen avec 4 clones" width="1600" height="724"></div>
+        <div>
+          <div class="num">01</div>
+          <h3>La barre latérale</h3>
+          <p class="sub">Tes clones toujours à portée de main, sur le côté de l'écran.</p>
+          <ul class="dots">
+            <li>Un tap sur un clone : il passe devant, les autres continuent de tourner.</li>
+            <li>Liseré bleu = le clone devant, point vert = un clone ouvert.</li>
+            <li>Au-dessus, tes applis et sites ajoutés (navigateur, Discord, les tiens…).</li>
+            <li>En bas : tout fermer, luminosité, heure et batterie.</li>
+            <li>Largeur au choix : 8 % ou 12 % de l'écran.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row rev">
+        <div class="shot"><img src="assets/capture-launcher.webp" alt="L'écran d'accueil de Mirraen" width="1600" height="724" loading="lazy"></div>
+        <div>
+          <div class="num">02</div>
+          <h3>L'accueil</h3>
+          <p class="sub">Tout ce qu'il faut savoir avant de jouer, sur un seul écran.</p>
+          <ul class="dots">
+            <li>L'état de Mirraen d'un coup d'œil : service, autorisations, clones prêts.</li>
+            <li>Un gros bouton qui s'adapte : Jouer, Démarrer, Mettre à jour…</li>
+            <li>À droite, les news de ton jeu, lues depuis son salon Discord.</li>
+            <li>Les mises à jour s'installent en un tap, sans navigateur.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <div class="shot"><img src="assets/capture-choix.webp" alt="La fenêtre Quels clones ouvrir" width="1600" height="724" loading="lazy"></div>
+        <div>
+          <div class="num">03</div>
+          <h3>Quels clones ouvrir ?</h3>
+          <p class="sub">Tu choisis ce que tu lances, rien de plus.</p>
+          <ul class="dots">
+            <li>Coche les clones à ouvrir, ou « Tout ouvrir » d'un coup.</li>
+            <li>Plusieurs profils de clones : passe de l'un à l'autre avec ‹ ›.</li>
+            <li>Chaque clone garde son nom et son icône.</li>
+          </ul>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </header>
 
-<section>
-  <div class="wrap">
-    <h2>Ce que fait Mirraen</h2>
-    <p class="sub">Une appli, plusieurs comptes, aucun temps mort.</p>
+  <section id="fonctions">
+    <h2>Tout ce qu'il faut, rien de trop</h2>
+    <p class="intro">Une appli, plusieurs comptes, aucun temps mort.</p>
     <div class="grid">
-      <div class="card"><div class="ico">⧉</div><h3>Jusqu'à 4 clones</h3><p>Choisis une appli de ton téléphone et le nombre de clones : chacun a son propre compte, son nom et son icône.</p></div>
-      <div class="card"><div class="ico">⇄</div><h3>Sans pause</h3><p>Passe d'un clone à l'autre en un geste : ceux qui sont derrière continuent de tourner.</p></div>
-      <div class="card"><div class="ico">▥</div><h3>Barre latérale</h3><p>Tes clones, tes applis et tes sites préférés toujours à portée de doigt, à droite de l'écran.</p></div>
-      <div class="card"><div class="ico">☰</div><h3>Profils de clones</h3><p>Jusqu'à 4 profils de 4 clones, chacun avec son nom : passe d'une équipe à l'autre en un tap.</p></div>
-      <div class="card"><div class="ico">📰</div><h3>Les news de ton jeu</h3><p>Branche le salon d'annonces Discord de ton jeu préféré : ses news s'affichent dans Mirraen, avec une notification à chaque nouvelle. Un guide pas à pas t'accompagne.</p></div>
-      <div class="card"><div class="ico">↻</div><h3>Mises à jour intégrées</h3><p>Une nouvelle version ? Un bouton dans l'appli, et c'est installé. Rien à retélécharger.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="#2EE6F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+        <h3>Jusqu'à 4 clones</h3><p>Choisis une appli de ton téléphone et le nombre de clones : chacun a son propre compte, son nom et son icône.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="#2EE6F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>
+        <h3>Sans pause</h3><p>Passe d'un clone à l'autre en un geste : ceux qui sont derrière continuent de tourner.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="#2EE6F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM15 4v16"/></svg>
+        <h3>Barre latérale</h3><p>Tes clones, tes applis et tes sites préférés toujours à portée de doigt, à droite de l'écran.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="#2EE6F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 2-5 5-5s5 2 5 5M11 20c0-3 2-5 5-5s5 2 5 5"/></svg>
+        <h3>Profils de clones</h3><p>Jusqu'à 4 profils de 4 clones, chacun avec son nom : passe d'une équipe à l'autre en un tap.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="#2EE6F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h8M8 13h8M8 17h5"/></svg>
+        <h3>Les news de ton jeu</h3><p>Branche le salon d'annonces Discord de ton jeu préféré : ses news s'affichent dans Mirraen, avec une notification à chaque nouvelle. Un guide pas à pas t'accompagne.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="#2EE6F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>
+        <h3>Mises à jour intégrées</h3><p>Une nouvelle version ? Un bouton dans l'appli, et c'est installé. Rien à retélécharger.</p></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="installer">
-  <div class="wrap">
-    <h2>Installer Mirraen</h2>
-    <p class="sub">Mirraen n'est pas sur le Play Store : il s'installe depuis ce site.</p>
+  <section id="installer">
+    <h2>Installé en quelques minutes</h2>
+    <p class="intro">Mirraen n'est pas sur le Play Store : il s'installe depuis ce site.</p>
     <ol class="steps">
       <li><b>Télécharge l'appli</b><span>Touche « Télécharger Mirraen » depuis ton téléphone, puis ouvre le fichier <i>Mirraen.apk</i>.</span></li>
       <li><b>Autorise l'installation</b><span>La première fois, Android demande d'autoriser ton navigateur à installer des applis : touche « Paramètres », active l'option, puis reviens.</span></li>
-      <li class="warn"><b>Avertissement de Google Play Protect → « Installer quand même »</b><span>Google affiche un avertissement pour les applis installées hors du Play Store et construites pour une ancienne version d'Android. C'est normal : Mirraen en a besoin pour faire tourner les clones. Touche « Installer quand même ».</span></li>
-      <li><b>Ouvre Mirraen et suis le guide</b><span>Un guide pas à pas s'affiche au premier lancement.</span></li>
+      <li class="warn"><b>« Installer quand même »</b><span>Google Play Protect prévient pour les applis installées hors du Play Store et construites pour une ancienne version d'Android. C'est normal : Mirraen en a besoin pour faire tourner les clones.</span></li>
+      <li><b>Suis le guide</b><span>Un guide pas à pas s'affiche au premier lancement.</span></li>
     </ol>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Premier lancement</h2>
-    <p class="sub">Trois réglages à faire une seule fois, le guide intégré t'accompagne.</p>
-    <div class="grid">
-      <div class="card"><div class="ico">◱</div><h3>Afficher par-dessus</h3><p>Pour que la barre latérale s'affiche par-dessus tes clones.</p></div>
-      <div class="card"><div class="ico">⚡</div><h3>Démarrer le service</h3><p>Grâce au « débogage sans fil » d'Android (Wi-Fi requis) : un jumelage guidé avec un code à 6 chiffres, la première fois seulement.</p></div>
-      <div class="card"><div class="ico">＋</div><h3>Ajouter tes clones</h3><p>Choisis l'appli et le nombre de clones. Ensuite : JOUER.</p></div>
+    <div class="grid three">
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="#2EE6F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h12v10H3zM9 9h12v10H9z"/></svg>
+        <h3>Afficher par-dessus</h3><p>Pour que la barre latérale s'affiche par-dessus tes clones.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="#2EE6F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg>
+        <h3>Démarrer le service</h3><p>Grâce au « débogage sans fil » d'Android (Wi-Fi requis) : un jumelage guidé avec un code à 6 chiffres, la première fois seulement.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="#2EE6F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <h3>Ajouter tes clones</h3><p>Choisis l'appli et le nombre de clones. Ensuite : JOUER.</p></div>
     </div>
-    <div class="req">
-      <span class="pill">Android 11 ou plus récent</span>
-      <span class="pill">Wi-Fi pour démarrer le service</span>
-      <span class="pill">Options pour les développeurs activées</span>
-      <span class="pill">Gratuit</span>
+    <div class="pills"><span>Android 11 ou plus récent</span><span>Wi-Fi pour démarrer le service</span><span>Options pour les développeurs activées</span><span>Gratuit</span></div>
+  </section>
+
+  <section id="questions" class="faq">
+    <h2>Questions</h2>
+    <div>
+      <details><summary>Pourquoi Google affiche-t-il un avertissement ?</summary>
+        <p>Mirraen est installé hors du Play Store et vise une ancienne version d'Android, indispensable pour faire tourner des clones. Google prévient donc par précaution. Mirraen ne demande ni tes SMS, ni tes contacts, ni ton journal d'appels.</p></details>
+      <details><summary>Mes données sont-elles envoyées quelque part ?</summary>
+        <p>Non. Mirraen n'envoie rien hors de ton téléphone. Il vérifie seulement s'il existe une nouvelle version. Les applis clonées, elles, fonctionnent normalement, comme d'habitude.</p></details>
+      <details><summary>Mirraen joue-t-il à ma place ?</summary>
+        <p>Non. Aucune automatisation, aucune lecture de ce qui se passe dans tes applis : Mirraen ne fait que t'afficher le clone que tu choisis.</p></details>
+      <details><summary>Pourquoi faut-il le débogage sans fil ?</summary>
+        <p>C'est ce qui permet à Mirraen de garder tous tes clones actifs en même temps et de passer de l'un à l'autre sans pause. Le jumelage se fait une seule fois ; ensuite un appui sur « Démarrer » suffit, et il peut redémarrer tout seul avec le téléphone.</p></details>
+      <details><summary>Il y a une notification permanente, je peux l'enlever ?</summary>
+        <p>Oui : Réglages Android › Notifications › Mirraen › « Notification permanente (désactivable) ». La masquer n'empêche pas Mirraen de fonctionner.</p></details>
+      <details><summary>Comment mettre à jour ?</summary>
+        <p>Quand une nouvelle version sort, le bouton de l'appli devient vert « METTRE À JOUR » : touche-le, c'est tout.</p></details>
     </div>
-  </div>
-</section>
+  </section>
 
-<section>
-  <div class="wrap">
-    <h2 style="margin-bottom:24px">Questions</h2>
-    <details><summary>Pourquoi Google affiche-t-il un avertissement ?</summary>
-      <p>Mirraen est installé hors du Play Store et vise une ancienne version d'Android, indispensable pour faire tourner des clones. Google prévient donc par précaution. Mirraen ne demande ni tes SMS, ni tes contacts, ni ton journal d'appels.</p></details>
-    <details><summary>Mes données sont-elles envoyées quelque part ?</summary>
-      <p>Non. Mirraen n'envoie rien hors de ton téléphone. Il vérifie seulement s'il existe une nouvelle version. Les applis clonées, elles, fonctionnent normalement, comme d'habitude.</p></details>
-    <details><summary>Mirraen joue-t-il à ma place ?</summary>
-      <p>Non. Aucune automatisation, aucune lecture de ce qui se passe dans tes applis : Mirraen ne fait que t'afficher le clone que tu choisis.</p></details>
-    <details><summary>Pourquoi faut-il le débogage sans fil ?</summary>
-      <p>C'est ce qui permet à Mirraen de garder tous tes clones actifs en même temps et de passer de l'un à l'autre sans pause. Le jumelage se fait une seule fois ; ensuite un appui sur « Démarrer » suffit, et il peut redémarrer tout seul avec le téléphone.</p></details>
-    <details><summary>Il y a une notification permanente, je peux l'enlever ?</summary>
-      <p>Oui : Réglages Android › Notifications › Mirraen › « Notification permanente (désactivable) ». La masquer n'empêche pas Mirraen de fonctionner.</p></details>
-    <details><summary>Comment mettre à jour ?</summary>
-      <p>Quand une nouvelle version sort, le bouton de l'appli devient vert « METTRE À JOUR » : touche-le, c'est tout.</p></details>
-  </div>
-</section>
-
-<section class="center">
-  <div class="wrap">
+  <div class="ready">
     <h2>Prêt ?</h2>
-    <p class="sub">Gratuit, sans publicité, sans compte à créer.</p>
-    <a class="btn" href="https://github.com/mirraen/Mirraen/releases/latest/download/Mirraen.apk">⬇ Télécharger Mirraen</a>
+    <p>Gratuit, sans publicité, sans compte à créer.</p>
+    <a class="btn white" href="https://github.com/mirraen/Mirraen/releases/latest/download/Mirraen.apk">Télécharger Mirraen</a>
   </div>
-</section>
-</main>
 
-<footer>
-  <div class="wrap">
-    <p>© 2026 Mirraen · Tous droits réservés. Gratuit pour un usage personnel. Revente, redistribution, modification ou usage commercial interdits sans accord écrit de l'auteur.</p>
-    <p>Mirraen n'est affilié à aucun éditeur d'applis ou de jeux. Android est une marque de Google LLC.</p>
-  </div>
-</footer>
+  <section class="duo">
+    <div id="don" class="card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#2EE6F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+      <h2>Soutenir Mirraen</h2>
+      <p class="muted" style="color:var(--muted)">Mirraen est gratuit, sans publicité, et le restera. Si l'appli te rend service, tu peux soutenir son développement avec un petit don, du montant que tu veux.</p>
+      <a class="btn" href="https://ko-fi.com/mirraen" target="_blank" rel="noopener">Faire un don</a>
+    </div>
+    <div id="contact" class="card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#2EE6F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>
+      <h2>Contact</h2>
+      <p style="color:var(--muted)">Un bug, une idée, une question ? Écris-moi, je lis tous les messages. Si c'est un bug, joins le rapport de l'appli (À propos › Copier le rapport).</p>
+      <a class="btn line" href="mailto:mirraen.app@gmail.com">mirraen.app@gmail.com</a>
+    </div>
+  </section>
 
+  <footer>
+    <div>
+      <p>© 2026 Mirraen · Tous droits réservés. Gratuit pour un usage personnel.</p>
+      <p>Revente, redistribution, modification ou usage commercial interdits sans accord écrit de l'auteur.</p>
+    </div>
+    <div>
+      <p>Mirraen n'est affilié à aucun éditeur d'applis ou de jeux.</p>
+      <p>Android est une marque de Google LLC.</p>
+    </div>
+  </footer>
+</div>
 <script>
   // Version et date de la dernière publication (lues sur GitHub, sans cookie ni suivi).
   fetch("https://api.github.com/repos/mirraen/Mirraen/releases/latest")
@@ -198,7 +296,7 @@
       const a = (j.assets || []).find(x => x.name === "Mirraen.apk");
       const d = new Date(j.published_at).toLocaleDateString("fr-FR", {day: "numeric", month: "long", year: "numeric"});
       const mo = a ? " · " + (a.size / 1048576).toFixed(1).replace(".", ",") + " Mo" : "";
-      document.getElementById("ver").textContent = "Version " + j.tag_name.replace(/^v/, "") + " du " + d + mo + " · Gratuit · Android 11 ou plus récent";
+      document.getElementById("ver").textContent = "Version " + j.tag_name.replace(/^v/, "") + " du " + d + mo;
     })
     .catch(() => {});
 </script>
