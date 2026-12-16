@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirraen — jusqu'à 4 clones d'une appli, sans pause</title>
+<meta name="description" content="Mirraen lance jusqu'à 4 clones d'une même appli Android et te fait passer de l'un à l'autre en un geste, sans que les autres se mettent en pause. Gratuit.">
+<meta property="og:title" content="Mirraen">
+<meta property="og:description" content="Jusqu'à 4 clones d'une appli, un geste pour passer de l'un à l'autre, sans pause.">
+<meta property="og:image" content="assets/logo.png">
+<meta name="theme-color" content="#0B1016">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+  :root{
+    --bg:#0B1016; --card:#141C24; --line:rgba(255,255,255,.10); --text:#fff; --muted:rgba(255,255,255,.68);
+    --dim:rgba(255,255,255,.45); --cyan:#2EE6F6; --magenta:#C44BFF; --blue:#3B82F6; --orange:#FF9800; --green:#4CAF50;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--cyan)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  /* En-tête */
+  .hero{position:relative;overflow:hidden;min-height:560px;display:flex;align-items:center;
+    background:linear-gradient(90deg,rgba(11,16,22,.15),rgba(11,16,22,.55) 55%,rgba(11,16,22,.92)),url(assets/bg.jpg) center/cover no-repeat}
+  .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,var(--bg))}
+  .hero .wrap{position:relative;z-index:1;width:100%;display:flex;justify-content:flex-end}
+  .pitch{max-width:470px;padding:56px 0}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand img{width:64px;height:64px}
+  .brand h1{margin:0;font-size:44px;letter-spacing:.5px;line-height:1}
+  .tag{font-size:22px;font-weight:600;margin:22px 0 10px}
+  .grad{background:linear-gradient(90deg,var(--cyan),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);margin:0 0 26px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:700;font-size:17px;
+    text-decoration:none;color:#fff;background:linear-gradient(90deg,#1aa9c9,#8f3fe0);box-shadow:0 10px 30px rgba(143,63,224,.35)}
+  .btn:hover{filter:brightness(1.1)}
+  .meta{color:var(--dim);font-size:13px;margin-top:12px}
+  /* Sections */
+  section{padding:56px 0}
+  h2{font-size:28px;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+  .card h3{margin:10px 0 6px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:21px;
+    background:linear-gradient(135deg,rgba(46,230,246,.18),rgba(196,75,255,.18));border:1px solid var(--line)}
+  ol.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:14px}
+  ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px 18px 64px;position:relative}
+  ol.steps li:before{content:counter(s);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;
+    display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,var(--cyan),var(--magenta));color:#0B1016}
+  ol.steps b{display:block;margin-bottom:3px}
+  ol.steps span{color:var(--muted);font-size:15px}
+  .warn{border-color:rgba(255,152,0,.45)}
+  .warn:before{background:var(--orange)!important}
+  details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600}
+  details p{color:var(--muted);margin:10px 0 0;font-size:15px}
+  .req{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--dim);font-size:13px}
+  footer p{margin:4px 0}
+  .center{text-align:center}
+  @media (max-width:760px){
+    .hero{min-height:0;background:linear-gradient(rgba(11,16,22,.35),rgba(11,16,22,.85)),url(assets/bg.jpg) 20% center/cover no-repeat}
+    .hero .wrap{justify-content:flex-start}
+    .pitch{padding:64px 0 48px}
+    .brand h1{font-size:36px}
+    .tag{font-size:20px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="pitch">
+      <div class="brand"><img src="assets/logo.webp" alt=""><h1>Mirraen</h1></div>
+      <p class="tag"><span class="grad">Jusqu'à 4 clones.</span> Un geste pour passer de l'un à l'autre.</p>
+      <p class="lead">Mirraen lance jusqu'à 4 copies d'une même appli Android (par exemple 4 comptes d'un jeu) et te fait passer de l'une à l'autre instantanément, sans que les autres se mettent en pause.</p>
+      <a class="btn" id="dl" href="https://github.com/mirraen/Mirraen/releases/latest/download/Mirraen.apk">⬇ Télécharger Mirraen</a>
+      <div class="meta" id="ver">Gratuit · Android 11 ou plus récent</div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>Ce que fait Mirraen</h2>
+    <p class="sub">Une appli, plusieurs comptes, aucun temps mort.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">⧉</div><h3>Jusqu'à 4 clones</h3><p>Choisis une appli de ton téléphone et le nombre de clones : chacun a son propre compte, son nom et son icône.</p></div>
+      <div class="card"><div class="ico">⇄</div><h3>Sans pause</h3><p>Passe d'un clone à l'autre en un geste : ceux qui sont derrière continuent de tourner.</p></div>
+      <div class="card"><div class="ico">▥</div><h3>Barre latérale</h3><p>Tes clones, tes applis et tes sites préférés toujours à portée de doigt, à droite de l'écran.</p></div>
+      <div class="card"><div class="ico">↻</div><h3>Mises à jour intégrées</h3><p>Une nouvelle version ? Un bouton dans l'appli, et c'est installé. Rien à retélécharger.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="installer">
+  <div class="wrap">
+    <h2>Installer Mirraen</h2>
+    <p class="sub">Mirraen n'est pas sur le Play Store : il s'installe depuis ce site.</p>
+    <ol class="steps">
+      <li><b>Télécharge l'appli</b><span>Touche « Télécharger Mirraen » depuis ton téléphone, puis ouvre le fichier <i>Mirraen.apk</i>.</span></li>
+      <li><b>Autorise l'installation</b><span>La première fois, Android demande d'autoriser ton navigateur à installer des applis : touche « Paramètres », active l'option, puis reviens.</span></li>
+      <li class="warn"><b>Avertissement de Google Play Protect → « Installer quand même »</b><span>Google affiche un avertissement pour les applis installées hors du Play Store et construites pour une ancienne version d'Android. C'est normal : Mirraen en a besoin pour faire tourner les clones. Touche « Installer quand même ».</span></li>
+      <li><b>Ouvre Mirraen et suis le guide</b><span>Un guide pas à pas s'affiche au premier lancement.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Premier lancement</h2>
+    <p class="sub">Trois réglages à faire une seule fois, le guide intégré t'accompagne.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">◱</div><h3>Afficher par-dessus</h3><p>Pour que la barre latérale s'affiche par-dessus tes clones.</p></div>
+      <div class="card"><div class="ico">⚡</div><h3>Démarrer le service</h3><p>Grâce au « débogage sans fil » d'Android (Wi-Fi requis) : un jumelage guidé avec un code à 6 chiffres, la première fois seulement.</p></div>
+      <div class="card"><div class="ico">＋</div><h3>Ajouter tes clones</h3><p>Choisis l'appli et le nombre de clones. Ensuite : JOUER.</p></div>
+    </div>
+    <div class="req">
+      <span class="pill">Android 11 ou plus récent</span>
+      <span class="pill">Wi-Fi pour démarrer le service</span>
+      <span class="pill">Options pour les développeurs activées</span>
+      <span class="pill">Gratuit</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 style="margin-bottom:24px">Questions</h2>
+    <details><summary>Pourquoi Google affiche-t-il un avertissement ?</summary>
+      <p>Mirraen est installé hors du Play Store et vise une ancienne version d'Android, indispensable pour faire tourner des clones. Google prévient donc par précaution. Mirraen ne demande ni tes SMS, ni tes contacts, ni ton journal d'appels.</p></details>
+    <details><summary>Mes données sont-elles envoyées quelque part ?</summary>
+      <p>Non. Mirraen n'envoie rien hors de ton téléphone. Il vérifie seulement s'il existe une nouvelle version. Les applis clonées, elles, fonctionnent normalement, comme d'habitude.</p></details>
+    <details><summary>Mirraen joue-t-il à ma place ?</summary>
+      <p>Non. Aucune automatisation, aucune lecture de ce qui se passe dans tes applis : Mirraen ne fait que t'afficher le clone que tu choisis.</p></details>
+    <details><summary>Pourquoi faut-il le débogage sans fil ?</summary>
+      <p>C'est ce qui permet à Mirraen de garder tous tes clones actifs en même temps et de passer de l'un à l'autre sans pause. Le jumelage se fait une seule fois ; ensuite un appui sur « Démarrer » suffit, et il peut redémarrer tout seul avec le téléphone.</p></details>
+    <details><summary>Il y a une notification permanente, je peux l'enlever ?</summary>
+      <p>Oui : Réglages Android › Notifications › Mirraen › « Notification permanente (désactivable) ». La masquer n'empêche pas Mirraen de fonctionner.</p></details>
+    <details><summary>Comment mettre à jour ?</summary>
+      <p>Quand une nouvelle version sort, le bouton de l'appli devient vert « METTRE À JOUR » : touche-le, c'est tout.</p></details>
+  </div>
+</section>
+
+<section class="center">
+  <div class="wrap">
+    <h2>Prêt ?</h2>
+    <p class="sub">Gratuit, sans publicité, sans compte à créer.</p>
+    <a class="btn" href="https://github.com/mirraen/Mirraen/releases/latest/download/Mirraen.apk">⬇ Télécharger Mirraen</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Mirraen · Tous droits réservés. Gratuit pour un usage personnel. Revente, redistribution, modification ou usage commercial interdits sans accord écrit de l'auteur.</p>
+    <p>Mirraen n'est affilié à aucun éditeur d'applis ou de jeux. Android est une marque de Google LLC.</p>
+  </div>
+</footer>
+
+<script>
+  // Version et date de la dernière publication (lues sur GitHub, sans cookie ni suivi).
+  fetch("https://api.github.com/repos/mirraen/Mirraen/releases/latest")
+    .then(r => r.ok ? r.json() : null)
+    .then(j => {
+      if (!j) return;
+      const a = (j.assets || []).find(x => x.name === "Mirraen.apk");
+      const d = new Date(j.published_at).toLocaleDateString("fr-FR", {day: "numeric", month: "long", year: "numeric"});
+      const mo = a ? " · " + (a.size / 1048576).toFixed(1).replace(".", ",") + " Mo" : "";
+      document.getElementById("ver").textContent = "Version " + j.tag_name.replace(/^v/, "") + " du " + d + mo + " · Gratuit · Android 11 ou plus récent";
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
