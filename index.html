@@ -89,6 +89,7 @@
   .ready{margin-top:120px;padding:72px 32px;border-radius:32px;text-align:center;background:linear-gradient(135deg,rgba(46,230,246,.18),rgba(196,75,255,.2));border:1px solid rgba(255,255,255,.12)}
   .ready h2{font-size:clamp(34px,4vw,52px)}
   .ready p{margin:0 0 30px;color:#D5DBE3}
+  .ready .note{margin:-14px 0 30px;color:var(--dim);font-size:14px}
   /* Dons et contact */
   .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
   .duo .card{padding:40px;border-radius:26px;border-color:rgba(255,255,255,.1)}
@@ -249,6 +250,8 @@
     <div>
       <details><summary>Pourquoi Google affiche-t-il un avertissement ?</summary>
         <p>Mirraen est installé hors du Play Store et vise une ancienne version d'Android, indispensable pour faire tourner des clones. Google prévient donc par précaution. Mirraen ne demande ni tes SMS, ni tes contacts, ni ton journal d'appels.</p></details>
+      <details><summary>Mon jeu autorise-t-il les clones ?</summary>
+        <p>Ça dépend du jeu. Certains interdisent les clones ou le jeu sur plusieurs comptes : lis ses règles avant de jouer. Tu restes responsable de l'usage que tu fais de Mirraen et de tes comptes.</p></details>
       <details><summary>Mes données sont-elles envoyées quelque part ?</summary>
         <p>Non. Mirraen n'envoie rien hors de ton téléphone. Il vérifie seulement s'il existe une nouvelle version. Les applis clonées, elles, fonctionnent normalement, comme d'habitude.</p></details>
       <details><summary>Mirraen joue-t-il à ma place ?</summary>
@@ -265,6 +268,7 @@
   <div class="ready">
     <h2>Prêt ?</h2>
     <p>Gratuit, sans publicité, sans compte à créer.</p>
+    <p class="note">Certains jeux interdisent les clones : vérifie les règles de ton jeu, tu joues sous ta responsabilité.</p>
     <a class="btn white" href="https://github.com/mirraen/Mirraen/releases/latest/download/Mirraen.apk">Télécharger Mirraen</a>
   </div>
 
